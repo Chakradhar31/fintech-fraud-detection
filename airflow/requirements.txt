@@ -1,0 +1,16 @@
+# Pinned so the model trained here unpickles with the SAME versions in inference/
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+imbalanced-learn==0.12.4
+xgboost==2.1.4
+mlflow==3.1.4
+confluent-kafka==2.8.0
+certifi
+matplotlib==3.9.4
+joblib==1.4.2
+python-dotenv
+pyyaml
+boto3
+
+dill==0.4.1

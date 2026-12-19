@@ -1,0 +1,13 @@
+# pyspark MUST match the Spark runtime downloaded in the Dockerfile (3.5.4)
+pyspark==3.5.4
+pyarrow==17.0.0
+# Same ML versions as airflow/requirements.txt so the pickled model loads
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+imbalanced-learn==0.12.4
+xgboost==2.1.4
+joblib==1.4.2
+python-dotenv==1.0.1
+pyyaml==6.0.2
+dill==0.4.1

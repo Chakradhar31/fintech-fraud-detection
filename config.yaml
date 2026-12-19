@@ -1,0 +1,43 @@
+# Non-secret settings only. Kafka connection + credentials come from .env
+# (KAFKA_EVENTHUBS_CONNECTION_STRING for Azure, or KAFKA_BOOTSTRAP_SERVERS etc.)
+# and override the kafka block below.
+mlflow:
+  experiment_name: "fraud_detection"
+  registered_model_name: "fraud_detection_xgboost"
+  tracking_uri: "http://mlflow-server:5500"
+  artifact_location: "s3://mlflow/fraud_detection"
+  s3_endpoint_url: "http://minio:9000"
+  bucket: "mlflow"
+
+kafka:
+  # Azure Event Hubs namespace fraud-detection-eh (rg-fraud-detection, Central India)
+  bootstrap_servers: "fraud-detection-eh.servicebus.windows.net:9093"
+  topic: "transactions"            # event hub, 6 partitions, 24h retention
+  output_topic: "fraud_predictions" # event hub, 2 partitions
+  security_protocol: "SASL_SSL"
+  group_id: "fraud-detection-training"
+  timeout: 10000           # ms; training gives up after 6x this with no data
+  max_messages: 500000     # cap on rows pulled into memory for training
+
+high_risk_merchants: ["QuickCash", "GlobalDigital", "FastMoneyX"]
+
+model:
+  test_size: 0.2
+  seed: 42
+  n_iter: 20               # RandomizedSearchCV iterations (lower = faster training)
+  params:
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 5
+    subsample: 0.8
+    colsample_bytree: 0.8
+    scale_pos_weight: 1
+    tree_method: "hist"
+  path: "/app/models/fraud_detection_model.pkl"
+
+spark:
+  app_name: "FraudDetectionInference"
+  # Kafka connector JARs are baked into the inference image; leave packages empty
+  packages: ""
+  shuffle_partition: 2
+  checkpoint_location: "/app/checkpoints"
